@@ -1,0 +1,585 @@
+/* Base */
+:root {
+    --ink: #f9f7ff;
+    --muted: #c9bddf;
+    --purple: #b47cff;
+    --deep: #1d0b37;
+    --line: rgba(255,255,255,.16);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: radial-gradient(circle at 85% 8%, #7b2cbf 0, transparent 24rem), radial-gradient(circle at 5% 35%, #40136d 0, transparent 30rem), linear-gradient(135deg, #160528, #2f0b51 55%, #19042e);
+    font-family: "DM Sans", sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .25;
+    background-image: radial-gradient(rgba(255,255,255,.35) .6px, transparent .6px);
+    background-size: 5px 5px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Header and navigation */
+.site-header {
+    max-width: 1200px;
+    margin: auto;
+    height: 86px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    background: radial-gradient(circle at 85% 8%, #7b2cbf 0, transparent 24rem), radial-gradient(circle at 5% 35%, #40136d 0, transparent 30rem), linear-gradient(135deg, #160528, #2f0b51 55%, #19042e);
+    background-blend-mode: screen;
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    font: 700 1.45rem "Space Grotesk", sans-serif;
+    letter-spacing: -.08em;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.navigation {
+    display: flex;
+    gap: 30px;
+}
+
+.navigation a {
+    color: var(--muted);
+    font-size: .9rem;
+    transition: color .2s;
+}
+
+.navigation a:hover {
+    color: var(--ink);
+}
+
+.menu-button {
+    display: none;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: 600 .9rem "DM Sans", sans-serif;
+}
+
+/* Shared layout */
+.hero,
+.section,
+.contact,
+.profile,
+footer {
+    max-width: 1200px;
+    margin: auto;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+/* Hero */
+.hero {
+    min-height: 610px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    padding-top: 50px;
+    padding-bottom: 60px;
+}
+
+.eyebrow,
+.section-label {
+    color: #d7b9ff;
+    font-size: .72rem;
+    letter-spacing: .15em;
+    font-weight: 700;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+    padding-top: 50px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Space Grotesk", sans-serif;
+    margin: 0;
+    line-height: .95;
+    letter-spacing: -.055em;
+}
+
+h1 {
+    font-size: clamp(4.4rem, 10vw, 8.8rem);
+}
+
+h1 em {
+    color: #d68cff;
+    font-style: normal;
+}
+
+.intro {
+    max-width: 420px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin: 26px 0 30px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.button {
+    font-weight: 700;
+    font-size: .9rem;
+}
+
+.button-primary {
+    background: #f7f0ff;
+    color: #250a43;
+    padding: 14px 19px;
+    border-radius: 100px;
+}
+
+.button-primary span {
+    margin-left: 9px;
+}
+
+.button-text {
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 4px;
+}
+
+.hero-art {
+    position: relative;
+    height: 410px;
+    display: grid;
+    place-items: center;
+}
+
+.portrait {
+    height: 230px;
+    width: 230px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #d387ff, #5c1b9b 68%);
+    box-shadow: 0 24px 80px #090013a8;
+    font: 700 4rem "Space Grotesk", sans-serif;
+    letter-spacing: -.1em;
+    z-index: 1;
+}
+
+.orbit {
+    position: absolute;
+    border: 2px solid #d2a7ff80;
+    border-radius: 50%;
+    transform: rotate(-25deg);
+}
+
+.orbit-one {
+    width: 395px;
+    height: 210px;
+}
+
+.orbit-two {
+    width: 260px;
+    height: 380px;
+    transform: rotate(32deg);
+    border-color: #ffffff42;
+}
+
+.orbit-three {
+    width: 395px;
+    height: 210px;
+    transform: rotate(32deg);
+    border-color: #ffffff42;
+}
+
+.orbit-four {
+    width: 260px;
+    height: 380px;
+    border-color: #ffffff42;
+}
+
+.orbit-five {
+    width: 395px;
+    height: 50px;
+    border-color: #ffffff42;
+    transform: rotate(180deg);
+}
+
+.hero-art p {
+    position: absolute;
+    right: 1%;
+    bottom: 24px;
+    color: #d8beef;
+    font-size: .61rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    line-height: 1.5;
+}
+
+/* Profile */
+.section {
+    padding-top: 110px;
+    padding-bottom: 110px;
+    display: block;
+    grid-template-columns: 180px 1fr;
+    gap: 35px;
+}
+.section-labels {
+    color: #d7b9ff;
+    font-size: .72rem;
+    letter-spacing: .15em;
+    font-weight: 700;
+    height: 15px;
+    padding-bottom: 70px;
+}
+.about {
+    border-top: 1px solid var(--line);
+    padding-top: 120px;
+    padding-bottom: 120px;
+}
+.contaner {
+    display: flex;
+}
+.cons {
+    display: grid;
+    width: 800px;
+    padding-left: 80px;
+}
+.pfp {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background-image: url(PFP.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    box-shadow: 0 24px 80px #090013a8;
+    font: 700 4rem "Space Grotesk", sans-serif;
+    letter-spacing: -.1em;
+}
+
+.section h2,
+.contact h2 {
+    font-size: clamp(2.5rem, 5vw, 4.8rem);
+    max-width: 810px;
+}
+
+.about h2 span {
+    color: #d68cff;
+}
+
+.body-copy {
+    max-width: 575px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin: 28px 0;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skills span {
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 9px 13px;
+    color: #eadfff;
+    font-size: .8rem;
+    height: fit-content;
+}
+
+/* Work */
+.work {
+    display: block;
+    border-top: 1px solid var(--line);
+    padding-top: 120px;
+    
+}
+
+.work-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin: 18px 0 45px;
+}
+
+.work-heading a {
+    color: #d8b8ff;
+    border-bottom: 1px solid #d8b8ff;
+    padding-bottom: 3px;
+    font-size: .87rem;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 19px;
+}
+
+.project-visual {
+    height: 275px;
+    border-radius: 3px;
+    display: flex;
+    justify-content: end;
+    padding: 18px;
+    overflow: hidden;
+}
+
+.project-visual span {
+    font: 600 1rem "Space Grotesk";
+}
+
+.visual-one {
+    background-image: url(logo.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.visual-two {
+    background: fixed linear-gradient(130deg,#bb84ff,#5b1a9a);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.visual-three {
+    background-image: url(PS.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.project p {
+    color: var(--muted);
+    font-size: .72rem;
+    margin: 15px 0 7px;
+}
+
+.project h3 {
+    font-size: 1.4rem;
+}
+
+/* Contact */
+.contact {
+    padding-top: 150px;
+    padding-bottom: 120px;
+    margin-top: 110px;
+    border-top: 1px solid var(--line);
+    display: grid;
+}
+
+.contact h2 {
+    margin-top: 18px;
+}
+
+.contact h2 a {
+    color: #d68cff;
+    border-bottom: 2px solid currentColor;
+}
+.contact-links {
+    display: block;
+    gap: 10px;
+    margin-top: 20px;
+    font-size: 30px;
+    gap: 25px;
+    padding-top: 20px;
+    color: var(--muted);
+    width: fit-content;
+}
+.graphic {
+    position: relative;
+    height: 410px;
+    display: grid;
+    place-items: center;
+    left: 800px;
+    top: -400px;
+    width: fit-content;
+}
+
+.orbits {
+    position: absolute;
+    border: 2px solid #d2a7ff80;
+    border-radius: 50%;
+    transform: rotate(-25deg);
+}
+
+.orbit-1 {
+    width: 395px;
+    height: 210px;
+}
+
+.orbit-2 {
+    width: 260px;
+    height: 380px;
+    transform: rotate(32deg);
+    border-color: #ffffff42;
+}
+
+.orbit-3 {
+    width: 395px;
+    height: 210px;
+    transform: rotate(32deg);
+    border-color: #ffffff42;
+}
+
+.orbit-4 {
+    width: 260px;
+    height: 380px;
+    border-color: #ffffff42;
+}
+
+.orbit-5 {
+    width: 395px;
+    height: 50px;
+    border-color: #ffffff42;
+    transform: rotate(180deg);
+}
+.cons2 {
+    height: 250px;
+}
+/* Footer */
+footer {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    padding-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: .75rem;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .site-header,
+    .hero,
+    .section,
+    .contact,
+    footer {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .site-header {
+        height: 70px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        z-index: 3;
+        padding: 20px;
+        background: #260943;
+        flex-direction: column;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .navigation.is-open {
+        display: flex;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 75px;
+        min-height: auto;
+    }
+
+    .hero-art {
+        height: 310px;
+    }
+
+    .portrait {
+        width: 180px;
+        height: 180px;
+    }
+
+    .orbit-one {
+        width: 300px;
+        height: 165px;
+    }
+
+    .orbit-two {
+        width: 200px;
+        height: 280px;
+    }
+
+    .section {
+        display: block;
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .section-label {
+        margin-bottom: 26px;
+    }
+
+    .work-heading {
+        display: block;
+    }
+
+    .work-heading a {
+        display: inline-block;
+        margin-top: 22px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .project-visual {
+        height: 230px;
+    }
+
+    .contact {
+        margin-top: 75px;
+        padding-top: 75px;
+        padding-bottom: 80px;
+    }
+    
+    .profile {
+        padding-top: 75px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
